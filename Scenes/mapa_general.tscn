@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://puuo0314jbq3" path="res://Modelos/Villa Metamorfosis v1.blend" id="1_s84pg"]
 [ext_resource type="PackedScene" uid="uid://t5m25g8gqm58" path="res://Prefabs/Personaje.tscn" id="2_vjgme"]
+[ext_resource type="Texture2D" uid="uid://bu1j6ig64afg0" path="res://Sprites/Ente_Falopa/EL ENTE.png" id="5_nqb6i"]
 [ext_resource type="Texture2D" uid="uid://utfxn2g74key" path="res://Modelos/texturas_nuestras/fondo.png" id="5_relhg"]
 [ext_resource type="Script" uid="uid://c2lhp3krbc857" path="res://Scripts/Interaccion/Area_Interaccion.gd" id="6_nqb6i"]
 
@@ -48,6 +49,10 @@ mesh = SubResource("PlaneMesh_f6yfp")
 [node name="Dialogo-interno1" type="MeshInstance3D" parent="." unique_id=525916105]
 transform = Transform3D(0.999994, 0.0017539372, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043465, -0.012345387, 0.99991924, 48.879536, -0.2062555, 41.802826)
 mesh = SubResource("BoxMesh_f6yfp")
+
+[node name="Sprite3D" type="Sprite3D" parent="Dialogo-interno1" unique_id=1963834011]
+transform = Transform3D(0.24999994, -2.2737368e-11, 0, 5.4569682e-11, 0.25, -6.9849193e-10, -5.820766e-11, -2.3283064e-10, 0.24999999, -0.0037117004, 2.1605263, 0.026679993)
+texture = ExtResource("5_nqb6i")
 
 [node name="Area3D" type="Area3D" parent="Dialogo-interno1" unique_id=1563472759]
 transform = Transform3D(6.5, -1.3533281e-09, -1.8626451e-09, 1.0477379e-09, 6.5000005, -7.450581e-09, 3.7252903e-09, 1.4901161e-08, 6.5000005, 2.1690483, 0.003804326, -0.0064697266)
