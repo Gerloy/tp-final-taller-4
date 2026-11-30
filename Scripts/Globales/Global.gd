@@ -24,6 +24,7 @@ func comenzarCinematica():
 	estado = ESTADO.CINEMATICA;
 
 func finalizarCinematica():
+	await get_tree().create_timer(0.1).timeout;
 	estado = ESTADO.NORMAL;
 
 func getEstado():
