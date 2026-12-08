@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dj55twu5bri77"]
+
+[ext_resource type="Script" uid="uid://x15bpfs1nx6r" path="res://Scripts/Dialogos/Elecciones.gd" id="1_0yckt"]
+
+[node name="Eleccion" type="Control" unique_id=508219470]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0yckt")
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=178128517]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 479.0
+offset_right = 1101.0
+offset_bottom = 627.0
+color = Color(0.14117648, 0.14117648, 0.14117648, 0.49803922)
+
+[node name="Button" type="Button" parent="Fondo" unique_id=269258887]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 19.0
+offset_right = 746.0
+offset_bottom = 50.0
+text = "dwadwad"
+
+[node name="Button2" type="Button" parent="Fondo" unique_id=725583303]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 58.0
+offset_right = 746.0
+offset_bottom = 89.0
+text = "dwadwad"
+
+[node name="Button3" type="Button" parent="Fondo" unique_id=321763002]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 97.0
+offset_right = 746.0
+offset_bottom = 128.0
+text = "dwadwad"
+
+[connection signal="pressed" from="Fondo/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Fondo/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Fondo/Button3" to="." method="_on_button_3_pressed"]

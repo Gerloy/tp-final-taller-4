@@ -2,5 +2,6 @@
 .godot/
 /android/
 /build
+Builds/
 *.ignore
 *.import

@@ -16,13 +16,14 @@ func init(_dialogos:Array) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("accion"):
-		id += 1;
-		if id >= dialogos.size():
-			terminar();
-		else:
-			cambiarDialogo();
-	pass
+	if Global.getEstado() == Global.ESTADO.DIALOGO:
+		if Input.is_action_just_pressed("accion"):
+			id += 1;
+			if id >= dialogos.size():
+				terminar();
+			else:
+				cambiarDialogo();
+		pass
 
 func terminar():
 	Global.finalizarDialogo();

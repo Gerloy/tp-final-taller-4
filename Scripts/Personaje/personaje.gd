@@ -1,11 +1,13 @@
 extends CharacterBody3D
 
-
-const SPEED = 2
+#Volver a cambiar la velocidad antes de hacer la build
+const SPEED = 1.5
+#const SPEED = 4
 #const JUMP_VELOCITY = 5.0
 
 @export var dialogo_interaccion:Array;
 @export var puede_interactuar = false;
+var area_interaccion:Area3D;
 
 var flipea;
 
@@ -14,7 +16,8 @@ var esta_en_dialogo = false;
 func process(_delta:float) -> void:
 	if puede_interactuar and !esta_en_dialogo:
 		if Input.is_action_just_pressed("accion"):
-			Global.comenzarDialogo(dialogo_interaccion);
+			area_interaccion.iniciar();
+			#Global.comenzarDialogo(dialogo_interaccion);
 	if Global.getEstado() == Global.ESTADO.DIALOGO:
 		esta_en_dialogo = true;
 		$Animacion.stop();
@@ -32,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 		#	velocity.y = JUMP_VELOCITY
 
 		var input_dir := Input.get_vector("arriba", "abajo", "derecha", "izquierda")
-		if Input.is_action_pressed("correr"): input_dir = input_dir*2;
+		#if Input.is_action_pressed("correr"): input_dir = input_dir*2;
 		if (input_dir.x != 0) or (input_dir.y != 0):
 			$Animacion.play("caminata");
 		else:
@@ -47,8 +50,8 @@ func _physics_process(_delta: float) -> void:
 		else:
 			$Animacion.flip_h = false;
 		if direction:
-			velocity.x = direction.x * (SPEED + SPEED * int(Input.is_action_pressed("correr")))
-			velocity.z = direction.z * (SPEED + SPEED * int(Input.is_action_pressed("correr")))
+			velocity.x = direction.x * (SPEED); #+ SPEED * int(Input.is_action_pressed("correr")))
+			velocity.z = direction.z * (SPEED); #+ SPEED * int(Input.is_action_pressed("correr")))
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			velocity.z = move_toward(velocity.z, 0, SPEED)
@@ -56,12 +59,22 @@ func _physics_process(_delta: float) -> void:
 		move_and_slide()
 		if puede_interactuar:
 			if Input.is_action_just_pressed("accion"):
-				Global.comenzarDialogo(dialogo_interaccion);
+				area_interaccion.iniciar();
+				if area_interaccion.trigger != null:
+					var trigger:Dictionary = area_interaccion.trigger;
+					for key in trigger.keys():
+						Global.triggers[key] = trigger[key];
 
+
+func cambiarAnimator(_animator:String):
+	var animator_nuevo = load(_animator);
+	#print("Cambia por favor");
+	$Animacion.set_sprite_frames(animator_nuevo);
 
 func enColision(area: Area3D) -> void:
-	if (area.label) and (area.label == "Interaccion"):
+	if (area.label) and ((area.label == "Interaccion") or (area.label == "Map_Change")):
 		dialogo_interaccion = area.dialogo;
+		area_interaccion = area;
 		puede_interactuar = true;
 	if (area.label) and (area.label == "Dialogo-scripteado"):
 		$Animacion.stop();

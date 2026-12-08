@@ -1,0 +1,17 @@
+[gd_resource type="Environment" format=3 uid="uid://dmgne6cempjrp"]
+
+[resource]
+background_energy_multiplier = 5.0
+ambient_light_color = Color(0.15366164, 0.31766745, 0.16859606, 1)
+ambient_light_energy = 0.5
+reflected_light_source = 1
+tonemap_exposure = 0.18
+tonemap_agx_white = 14.04
+tonemap_agx_contrast = 1.21
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.26340568, 0.16356766, 0.6159266, 1)
+fog_density = 1.0
+fog_depth_curve = 0.78458416
+fog_depth_begin = 5.0
+fog_depth_end = 50.0

@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cxkscqvbj876j"]
+
+[ext_resource type="Script" uid="uid://bgp5lfryrrojm" path="res://Scripts/Generales/manager.gd" id="1_4pkuj"]
+[ext_resource type="PackedScene" uid="uid://b8p8ygp2y1qan" path="res://Modelos/ZONA Alcantarilla.blend" id="1_3354i"]
+[ext_resource type="Script" uid="uid://c71f07v10fl6m" path="res://Scripts/Personaje/personaje.gd" id="2_o0kg5"]
+[ext_resource type="Environment" uid="uid://dmgne6cempjrp" path="res://Cielo/Entorno_Afuera.tres" id="3_qx5u6"]
+[ext_resource type="Shape3D" uid="uid://cqmbbj4xqk777" path="res://pj.tres" id="4_2sany"]
+[ext_resource type="SpriteFrames" uid="uid://bbik0lllsm2u8" path="res://Sprites/Mati/Medio_Transformado/Mati_Medio_Transformado.tres" id="5_76j3a"]
+[ext_resource type="Script" uid="uid://cqu5i68asunft" path="res://Scripts/Cinematicas/Transformacion-Final-Malo.gd" id="7_2sany"]
+[ext_resource type="Script" uid="uid://c2lhp3krbc857" path="res://Scripts/Interaccion/Area_Interaccion.gd" id="8_76j3a"]
+[ext_resource type="Script" uid="uid://bj2uv3h0uiq3h" path="res://Scripts/Interaccion/Interaccion_Cambio_Mapa.gd" id="9_76j3a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gkk6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x3lui"]
+size = Vector3(1, 1, 0.09109926)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7svwg"]
+size = Vector3(0.2944336, 1, 3.8269043)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7svwg"]
+size = Vector3(1, 1, 0.09109926)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fyjco"]
+size = Vector3(2.2444277, 2.7230835, 4.2609425)
+
+[node name="Alcantarilla" type="Node3D" unique_id=1261942181]
+script = ExtResource("1_4pkuj")
+
+[node name="Personaje" type="CharacterBody3D" parent="." unique_id=1055967324]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.145, 2.6801975, 0)
+script = ExtResource("2_o0kg5")
+
+[node name="Camara" type="Camera3D" parent="Personaje" unique_id=436820449]
+transform = Transform3D(0.030539012, -0.104479685, 0.9940581, 0, 0.9945219, 0.10452844, -0.9995336, -0.0031921952, 0.030371716, 3.2197347, 0.6306001, 0.2572298)
+environment = ExtResource("3_qx5u6")
+fov = 60.0
+
+[node name="Collider" type="CollisionShape3D" parent="Personaje" unique_id=1477233399]
+shape = ExtResource("4_2sany")
+
+[node name="Animacion" type="AnimatedSprite3D" parent="Personaje" unique_id=1765146256]
+transform = Transform3D(-5.6824803e-09, 0, 0.13, 0, 0.13, 0, -0.13, 0, -5.6824803e-09, 0, -0.08571948, 0)
+gi_mode = 2
+sprite_frames = ExtResource("5_76j3a")
+animation = &"caminata"
+
+[node name="Area3D" type="Area3D" parent="Personaje" unique_id=111887255]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Personaje/Area3D" unique_id=1552188451]
+shape = SubResource("BoxShape3D_3gkk6")
+
+[node name="ZONA Alcantarilla" parent="." unique_id=181869403 instance=ExtResource("1_3354i")]
+
+[node name="Spawnear_PJ" type="Node3D" parent="." unique_id=1140834144]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.145, 2.189, 0)
+
+[node name="Control" type="Control" parent="." unique_id=1420104301]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fade" type="ColorRect" parent="Control" unique_id=1272111131]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Final-transformacion" type="MeshInstance3D" parent="." unique_id=1151188999]
+transform = Transform3D(0.999976, 0.0035445525, -0.005943904, -0.0033966785, 0.9996889, 0.02470433, 0.006029629, -0.024683546, 0.99967706, -29.615925, -0.511176, 2.4095154)
+mesh = SubResource("BoxMesh_x3lui")
+script = ExtResource("7_2sany")
+dialogo = ["Mati: No veo bien... no escucho nada."]
+
+[node name="Area3D" type="Area3D" parent="Final-transformacion" unique_id=1802917089]
+transform = Transform3D(6.5, -1.3533281e-09, -1.8626451e-09, 1.0477379e-09, 6.5000005, -7.450581e-09, 3.7252903e-09, 1.4901161e-08, 6.5000005, 2.1690483, 0.003804326, -0.0064697266)
+script = ExtResource("8_76j3a")
+dialogo = ["Mati: No veo bien... no escucho nada."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Final-transformacion/Area3D" unique_id=1597149410]
+transform = Transform3D(0.9999998, 5.675247e-10, 5.4948032e-08, -9.749783e-10, 1, 7.431954e-07, -1.3969839e-09, 0, 0.9999691, 0.03198719, 0.0016027391, -0.059938192)
+shape = SubResource("BoxShape3D_7svwg")
+
+[node name="Alcantarilla" type="MeshInstance3D" parent="." unique_id=1030148815]
+transform = Transform3D(0.999994, 0.0017539369, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043463, -0.012345387, 0.99991924, -67.6588, 2.269795, -0.16556549)
+mesh = SubResource("BoxMesh_7svwg")
+script = ExtResource("9_76j3a")
+valor = {
+"Texto": "¿Tomar este camino?",
+"Valor": 2
+}
+map = "mapa_general_final"
+
+[node name="Area3D" type="Area3D" parent="Alcantarilla" unique_id=559144378]
+script = ExtResource("8_76j3a")
+label = "Map_Change"
+dialogo = ["Por acá se puede volver a la superficie."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alcantarilla/Area3D" unique_id=1147306033]
+transform = Transform3D(0.99993396, -1.152257e-07, -9.476207e-08, 2.0874722e-08, 1, -1.0319054e-06, 8.079223e-08, -5.0477684e-07, 1, 1.0870667, 0.9575746, 0.15985022)
+shape = SubResource("BoxShape3D_fyjco")
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="area_entered" from="Personaje/Area3D" to="Personaje" method="enColision"]
+[connection signal="area_exited" from="Personaje/Area3D" to="Personaje" method="saleColision"]
+[connection signal="body_entered" from="Final-transformacion/Area3D" to="Final-transformacion/Area3D" method="_on_body_entered"]

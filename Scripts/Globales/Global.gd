@@ -6,7 +6,9 @@ enum ESTADO {
 	CINEMATICA = 2
 };
 
+var triggers:Dictionary = {"Decisiones":[]};
 var estado:ESTADO;
+var escena_actual:String = "mapa_general";
 
 func comenzarDialogo(_dialogos:Array):
 	await get_tree().create_timer(0.1).timeout;
@@ -29,7 +31,14 @@ func finalizarCinematica():
 
 func getEstado():
 	return estado;
-	#if estado == ESTADO.NORMAL:
-		#return "NORMAL";
-	#elif estado == ESTADO.DIALOGO:
-		#return "DIALOGO";
+
+func agregarDecision(_val:int):
+	triggers["Decisiones"].append(_val);
+
+func cambiarMapa(_map):
+	#var personaje:Node = get_node("/root/"+escena_actual+"/Personaje");
+	#get_node("/root/"+escena_actual).remove_child(personaje);
+	var node = load("res://Scenes/"+_map+".tscn").instantiate();
+	escena_actual = _map;
+	await get_tree().change_scene_to_node(node);
+	#node.init(personaje);

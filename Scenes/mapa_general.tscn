@@ -1,24 +1,18 @@
-[gd_scene format=3 uid="uid://ds0yve6c6jkpd"]
+[gd_scene format=3 uid="uid://dkum5qfy4uheo"]
 
-[ext_resource type="PackedScene" uid="uid://puuo0314jbq3" path="res://Modelos/Villa Metamorfosis v1.blend" id="1_s84pg"]
+[ext_resource type="Script" uid="uid://bgp5lfryrrojm" path="res://Scripts/Generales/manager.gd" id="1_id7yp"]
 [ext_resource type="PackedScene" uid="uid://t5m25g8gqm58" path="res://Prefabs/Personaje.tscn" id="2_vjgme"]
+[ext_resource type="Environment" uid="uid://dmgne6cempjrp" path="res://Cielo/Entorno_Afuera.tres" id="3_gnqnv"]
+[ext_resource type="Script" uid="uid://bx65qtjpyaa61" path="res://Scripts/Cinematicas/Cinematica_2.gd" id="4_q466x"]
 [ext_resource type="Texture2D" uid="uid://bu1j6ig64afg0" path="res://Sprites/Ente_Falopa/EL ENTE.png" id="5_nqb6i"]
 [ext_resource type="Script" uid="uid://c0tmvdk5i2h11" path="res://Scripts/Cinematicas/Cinematica_1.gd" id="5_q466x"]
 [ext_resource type="Texture2D" uid="uid://utfxn2g74key" path="res://Modelos/texturas_nuestras/fondo.png" id="5_relhg"]
 [ext_resource type="Script" uid="uid://c2lhp3krbc857" path="res://Scripts/Interaccion/Area_Interaccion.gd" id="6_nqb6i"]
-
-[sub_resource type="Environment" id="Environment_f6yfp"]
-background_energy_multiplier = 0.38
-ambient_light_color = Color(0.31018057, 0.0011858455, 0.57528186, 1)
-tonemap_mode = 4
-tonemap_exposure = 0.51
-tonemap_agx_white = 14.04
-tonemap_agx_contrast = 1.21
-fog_enabled = true
-fog_mode = 1
-fog_density = 1.0
-fog_depth_curve = 0.78458416
-fog_depth_begin = 5.0
+[ext_resource type="PackedScene" uid="uid://ce33qe68wo0ar" path="res://Modelos/Villa Metamorfosis v2.blend" id="8_diue6"]
+[ext_resource type="Script" uid="uid://b7eyb11qhbxhj" path="res://Scripts/Interaccion/Dialog_Base.gd" id="8_fkfsu"]
+[ext_resource type="Texture2D" uid="uid://yecyxc3e80ii" path="res://Sprites/NPCs/Kiosquero/kiosquero.png" id="8_jac4l"]
+[ext_resource type="Texture2D" uid="uid://bo5arwfyiregi" path="res://Sprites/NPCs/Vecina/vecina.png" id="11_u0cs8"]
+[ext_resource type="Script" uid="uid://bj2uv3h0uiq3h" path="res://Scripts/Interaccion/Interaccion_Cambio_Mapa.gd" id="13_id7yp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gkk6"]
 albedo_texture = ExtResource("5_relhg")
@@ -27,35 +21,63 @@ albedo_texture = ExtResource("5_relhg")
 material = SubResource("StandardMaterial3D_3gkk6")
 
 [sub_resource type="BoxMesh" id="BoxMesh_f6yfp"]
-size = Vector3(1, 1, 6.7457447)
+size = Vector3(1, 1, 0.09109926)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3gkk6"]
+size = Vector3(1, 1, 1.3842773)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f6yfp"]
+size = Vector3(1.4271016, 2.7230835, 2.340889)
 
 [node name="mapa-general" type="Node3D" unique_id=1495185574]
-
-[node name="Villa Metamorfosis v1" parent="." unique_id=236234595 instance=ExtResource("1_s84pg")]
+script = ExtResource("1_id7yp")
 
 [node name="Personaje" parent="." unique_id=1055967324 instance=ExtResource("2_vjgme")]
-transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 16.973995, 1.3353467, 46.087696)
+unique_name_in_owner = true
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 16.973995, 1.1305634, 46.087696)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1327019073]
-environment = SubResource("Environment_f6yfp")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=927890259]
+environment = ExtResource("3_gnqnv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=667573451]
 transform = Transform3D(-2.5656832e-06, 3.2000005, -1.4993148e-21, -7.69705e-06, -6.9738997e-15, -7.080314, -58.695984, -1.3987645e-07, 9.2847097e-07, -12.054823, 6, -1.4760361)
 mesh = SubResource("PlaneMesh_f6yfp")
 
+[node name="Dialogo-interno2" type="MeshInstance3D" parent="." unique_id=469908691]
+transform = Transform3D(0.999976, 0.0035445525, -0.005943904, -0.0033966785, 0.9996889, 0.02470433, 0.006029629, -0.024683546, 0.99967706, 46.83659, -0.511176, 41.685265)
+mesh = SubResource("BoxMesh_f6yfp")
+script = ExtResource("4_q466x")
+dialogo2 = ["Mati: ¿Qué carajo me pasa?"]
+decisiones = [{
+"Texto": "Si esto tiene que pasar, que pase.",
+"Valor": 0
+}, {
+"Texto": "Debe ser cansancio. Compro las papas y listo.",
+"Valor": 1
+}, {
+"Texto": "No me puede ver nadie así.",
+"Valor": 2
+}]
+dialogo = ["Mati: ¡AY! Me duele la boca ¿Será por algo que comí?"]
+
+[node name="Area3D" type="Area3D" parent="Dialogo-interno2" unique_id=1704796353]
+transform = Transform3D(6.5, -1.3533281e-09, -1.8626451e-09, 1.0477379e-09, 6.5000005, -7.450581e-09, 3.7252903e-09, 1.4901161e-08, 6.5000005, 2.1690483, 0.003804326, -0.0064697266)
+script = ExtResource("6_nqb6i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dialogo-interno2/Area3D" unique_id=1641950662]
+transform = Transform3D(0.9999998, 5.675247e-10, 2.7939677e-09, -9.749783e-10, 1, 1.4714897e-07, -1.3969839e-09, 0, 0.999994, 0.07470131, 0.00050351024, -0.22251797)
+shape = SubResource("BoxShape3D_3gkk6")
+
 [node name="Dialogo-interno1" type="MeshInstance3D" parent="." unique_id=525916105]
-transform = Transform3D(0.999994, 0.0017539372, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043465, -0.012345387, 0.99991924, 48.879536, -0.2062555, 41.802826)
+transform = Transform3D(0.999994, 0.0017539372, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043465, -0.012345387, 0.99991924, 34.35336, -0.2062555, 41.802826)
 mesh = SubResource("BoxMesh_f6yfp")
 script = ExtResource("5_q466x")
 dialogo = ["Ser misterioso: Salís siempre a esta hora. ¿Por qué siempre estás solo?", "Mati: ¿Te conozco?", "Ser misterioso: No hace falta. Yo sí sé lo que sentís cuando te ves en un espejo.", "Mati: No sé de qué hablás.", "Ser misterioso: Puedo cambiar el rumbo de tu vida, para bien pero no todo es gratis, vas a tener que atravesar un cambio largo.", "Mati: ¿Qué clase de cambio?", "Ser misterioso: Creeme, lo necesitás."]
 
 [node name="Personaje" type="Sprite3D" parent="Dialogo-interno1" unique_id=1963834011]
-transform = Transform3D(0.24999994, -2.2737368e-11, 0, 5.4569682e-11, 0.25, -6.9849193e-10, -5.820766e-11, -2.3283064e-10, 0.24999999, -0.0037117004, 2.1605263, 0.026679993)
-visible = false
+transform = Transform3D(-0.24999994, 0, -2.1855692e-08, 0, 0.25, 0, 2.1855689e-08, 0, -0.24999999, -0.0037117004, 2.1605263, 0.026679993)
+gi_mode = 2
+modulate = Color(1, 1, 1, 0)
 texture = ExtResource("5_nqb6i")
 
 [node name="Area3D" type="Area3D" parent="Dialogo-interno1" unique_id=1563472759]
@@ -66,17 +88,82 @@ script = ExtResource("6_nqb6i")
 transform = Transform3D(0.9999999, 4.947651e-10, 2.3283064e-10, -1.4551915e-11, 1, 0, -6.9849193e-10, 0, 0.99999976, 0.07469797, 0.0005035028, -0.030380249)
 shape = SubResource("BoxShape3D_3gkk6")
 
-[node name="Interaccion" type="MeshInstance3D" parent="." unique_id=1230483803]
-transform = Transform3D(0.9999985, 0.0008723655, -0.0014941659, -0.0008631206, 0.99998057, 0.0061747693, 0.0014995252, -0.00617347, 0.9999798, 0, 1, 34.00931)
-visible = false
+[node name="Interaccion2" type="MeshInstance3D" parent="." unique_id=1006136903]
+transform = Transform3D(0.999994, 0.0017539369, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043463, -0.012345387, 0.99991924, 68.76484, -0.60938954, 44.736828)
 mesh = SubResource("BoxMesh_f6yfp")
+script = ExtResource("8_fkfsu")
 
-[node name="Area3D" type="Area3D" parent="Interaccion" unique_id=1931079505]
+[node name="Area3D" type="Area3D" parent="Interaccion2" unique_id=79440480]
 script = ExtResource("6_nqb6i")
-dialogo = ["¡Hola! Soy un diálogo de prueba", "Me voy"]
+label = "Interaccion"
+dialogo = ["Kiosquero: ¿Estás bien? Si vas a quedarte, no molestes a los clientes.", "Mati: Solo vengo por unas papas.", "Kiosquero: Cuatro mil."]
+trigger = {
+"Papitas": true
+}
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaccion/Area3D" unique_id=768806477]
-transform = Transform3D(1, 2.4556357e-11, 0, -4.456524e-11, 1, 0, -1.1641532e-10, -4.656613e-10, 1, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaccion2/Area3D" unique_id=390384858]
+transform = Transform3D(0.9999564, -7.1337126e-08, -5.797483e-08, 8.385541e-09, 1, -6.807968e-07, 7.241033e-08, -5.0477684e-07, 1, 0.4225998, 0.8993528, -2.1676254)
 shape = SubResource("BoxShape3D_f6yfp")
 
+[node name="Sprite3D" type="Sprite3D" parent="Interaccion2" unique_id=732170462]
+transform = Transform3D(0.14, 1.0641088e-10, -4.0745363e-10, -6.4119376e-11, 0.14, 2.3283064e-10, 4.656613e-10, -4.656613e-10, 0.14, 0.6669159, 1.8220181, -2.4377327)
+texture = ExtResource("8_jac4l")
+
+[node name="Control" type="Control" parent="." unique_id=1434538066]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fade" type="ColorRect" parent="Control" unique_id=1399849412]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Villa Metamorfosis v2" parent="." unique_id=141842735 instance=ExtResource("8_diue6")]
+
+[node name="Interaccion3" type="MeshInstance3D" parent="." unique_id=955566143]
+transform = Transform3D(0.999994, 0.0017539369, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043463, -0.012345387, 0.99991924, 73.526436, -0.59692246, 44.40919)
+mesh = SubResource("BoxMesh_f6yfp")
+script = ExtResource("8_fkfsu")
+repetible = true
+
+[node name="Area3D" type="Area3D" parent="Interaccion3" unique_id=2125773676]
+script = ExtResource("6_nqb6i")
+label = "Interaccion"
+dialogo = ["Vecina: ¿Qué te pasó en la cara?"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaccion3/Area3D" unique_id=374371861]
+transform = Transform3D(0.9999661, -5.2477844e-08, -4.4936314e-08, 6.548362e-09, 1, -5.2992254e-07, 5.075708e-08, -5.0477684e-07, 1, 0.5719528, 0.89903826, -1.4823303)
+shape = SubResource("BoxShape3D_f6yfp")
+
+[node name="Sprite3D" type="Sprite3D" parent="Interaccion3" unique_id=1739487946]
+transform = Transform3D(0.14, 2.0568573e-11, -2.820833e-10, -2.0568573e-11, 0.14, 2.507407e-10, 2.820833e-10, -2.507407e-10, 0.14, 0.66737366, 1.759551, -2.3157425)
+texture = ExtResource("11_u0cs8")
+
+[node name="Alcantarilla" type="MeshInstance3D" parent="." unique_id=728740950]
+transform = Transform3D(0.999994, 0.0017539369, -0.0029829126, -0.001716964, 0.9999222, 0.012350583, 0.0030043463, -0.012345387, 0.99991924, 62.743668, -0.58076227, 44.515495)
+mesh = SubResource("BoxMesh_f6yfp")
+script = ExtResource("13_id7yp")
+valor = {
+"Texto": "Tomar este camino",
+"Valor": 2
+}
+map = "Alcantarilla"
+
+[node name="Area3D" type="Area3D" parent="Alcantarilla" unique_id=320875979]
+script = ExtResource("6_nqb6i")
+label = "Map_Change"
+dialogo = ["Es una tapa de alcantarilla. Puedo ir por aca para volver sin que me vean"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alcantarilla/Area3D" unique_id=1495730229]
+transform = Transform3D(0.99995476, -7.4596755e-08, -5.797483e-08, 8.94579e-09, 1, -7.0687383e-07, 7.916242e-08, -5.0477684e-07, 1, 1.8230515, 0.95757747, -2.6978378)
+shape = SubResource("BoxShape3D_f6yfp")
+
+[node name="Spawnear_PJ" type="Node3D" parent="." unique_id=1917118190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.41366, 1.7691474, 43.454945)
+
+[connection signal="body_entered" from="Dialogo-interno2/Area3D" to="Dialogo-interno2/Area3D" method="_on_body_entered"]
 [connection signal="body_entered" from="Dialogo-interno1/Area3D" to="Dialogo-interno1/Area3D" method="_on_body_entered"]

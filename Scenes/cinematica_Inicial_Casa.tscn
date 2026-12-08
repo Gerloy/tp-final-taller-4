@@ -42,3 +42,16 @@ transform = Transform3D(-0.5150381, 0, 0.85716736, 0, 1, 0, -0.85716736, 0, -0.5
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=91039997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.131, 0.881, 5.037)
+
+[node name="Control" type="Control" parent="." unique_id=848810470]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fade" type="ColorRect" parent="Control" unique_id=248894042]
+modulate = Color(0, 0, 0, 0)
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)

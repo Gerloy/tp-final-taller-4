@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kpjjhsc3sy80"]
+
+[ext_resource type="Environment" uid="uid://dmgne6cempjrp" path="res://Cielo/Entorno_Afuera.tres" id="1_iqdih"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=927890259]
+environment = ExtResource("1_iqdih")

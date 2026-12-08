@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bbik0lllsm2u8"]
+
+[ext_resource type="Texture2D" uid="uid://i766n8s5qfg8" path="res://Sprites/Mati/Medio_Transformado/Mati2_spritesheet.png" id="1_5utbk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq1rl"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(0, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_loxin"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(1280, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ptm1"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(2560, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kmo7"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(3840, 0, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2em0"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(0, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2wcf"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(1280, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ra33p"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(2560, 1280, 1280, 1280)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfw1r"]
+atlas = ExtResource("1_5utbk")
+region = Rect2(3840, 1280, 1280, 1280)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq1rl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_loxin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ptm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kmo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2em0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2wcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ra33p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfw1r")
+}],
+"loop": 1,
+"name": &"caminata",
+"speed": 12.0
+}]
